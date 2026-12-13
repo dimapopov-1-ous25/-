@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8e174f">
+<title>Для тебя, с любовью ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--rose:#ff7ba8;--wine:#74133f;--cream:#fff4f5;--gold:#ffd9a0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff8fb;font-family:Comfortaa,system-ui,sans-serif;background:radial-gradient(ellipse at 20% 10%,#bd4778 0,transparent 35%),radial-gradient(ellipse at 90% 80%,#4a1747 0,transparent 40%),linear-gradient(135deg,#220d2b,#66143f 55%,#a52e60);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:38px 38px;mask-image:linear-gradient(transparent,#000)}
+main{width:min(100% - 28px,780px);margin:auto;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:46px 0;position:relative}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:#ffd9e7;text-align:center;margin-bottom:16px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,8vw,66px);font-weight:500;line-height:1.04;text-align:center;margin:0 0 12px;text-shadow:0 8px 35px #1a061b80}
+.subtitle{text-align:center;color:#f8dbe7;font-size:13px;line-height:1.8;max-width:500px;margin:0 auto 26px}
+.panel{width:100%;max-width:590px;padding:clamp(20px,5vw,38px);border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff09);box-shadow:0 24px 80px #16051680,inset 0 1px #ffffff30;backdrop-filter:blur(18px);text-align:center;position:relative}
+.heart-wrap{width:170px;height:155px;margin:0 auto 16px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 14px 22px #ff4d8d55)}
+.heart{width:112px;height:112px;background:linear-gradient(145deg,#ffb0c8,#ff477f 65%,#d91e63);transform:rotate(-45deg);position:relative;border-radius:13px;animation:beat 1.8s ease-in-out infinite}
+.heart:before,.heart:after{content:"";position:absolute;width:112px;height:112px;border-radius:50%;background:inherit}
+.heart:before{top:-56px;left:0}.heart:after{left:56px;top:0}
+.heart-inner{position:absolute;z-index:2;font-size:31px;text-shadow:0 3px 12px #a20e4c80;animation:float 3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.08)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+label{display:block;color:#ffe2ec;font-size:12px;margin:8px 0 11px}
+.input-wrap{display:flex;gap:8px;max-width:430px;margin:0 auto}
+input{min-width:0;flex:1;border:1px solid #ffffff55;background:#fff;color:#641638;border-radius:16px;padding:16px 17px;font:600 14px Comfortaa, sans-serif;outline:none;box-shadow:0 7px 25px #310c2540}
+input:focus{border-color:#ffc1d7;box-shadow:0 0 0 4px #ff9fbe30}
+button{border:0;border-radius:16px;padding:0 20px;background:linear-gradient(135deg,#ffe0ad,#ffb1c8);color:#68163d;font:700 13px Comfortaa,sans-serif;cursor:pointer;box-shadow:0 8px 22px #260b2a55;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}button:active{transform:scale(.97)}
+.hint{font-size:10px;color:#eecbd9;margin:12px 0 0;line-height:1.7}
+.result{display:none;margin:24px auto 0;max-width:470px;padding:23px 20px 20px;border-radius:22px;background:linear-gradient(145deg,#fff8f4,#ffe6ef);color:#742348;box-shadow:0 15px 35px #29091e55;animation:appear .5s ease}
+.result.show{display:block}.result[hidden]{display:none}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.result .to{font-family:"Playfair Display",Georgia,serif;font-size:25px;font-style:italic;color:#b52b65;margin-bottom:10px}
+.result p{font-size:13px;line-height:1.9;margin:0}
+.result .from{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px;color:#bd4d78;margin-top:15px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{padding:12px 15px;font-size:11px;background:#8d2454;color:white}
+.actions button.secondary{background:#f4c6d7;color:#702044}
+.note{margin:23px 0 0;color:#f7d4e2;font-size:11px;line-height:1.8;text-align:center}
+.footer{margin-top:28px;color:#e8bfd0;font-size:10px;letter-spacing:.12em;text-align:center}
+.floating{position:fixed;bottom:-30px;color:#ffb3cc;opacity:0;pointer-events:none;animation:rise linear forwards;text-shadow:0 0 14px #ff6f9c}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.65}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:480px){.input-wrap{flex-direction:column}.input-wrap button{padding:15px}.panel{border-radius:24px}.heart-wrap{transform:scale(.9);margin-bottom:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">маленькое признание в большом мире</div>
+  <h1>Открой своё<br><em>сердечко</em></h1>
+  <p class="subtitle">Здесь спрятано много тёплых слов. Напиши своё имя — и сердечко подарит тебе особенное послание ♡</p>
+
+  <section class="panel" aria-label="Валентинка">
+    <div class="heart-wrap"><div class="heart"></div><div class="heart-inner">♡</div></div>
+    <label for="name">Кому сегодня отправляем любовь?</label>
+    <div class="input-wrap">
+      <input id="name" type="text" placeholder="Например, Яра..." autocomplete="given-name" maxlength="40">
+      <button id="open" type="button">Открыть ♡</button>
+    </div>
+    <p class="hint">Попробуй написать: Яра, Ярослава или Внучка</p>
+
+    <article class="result" id="result" aria-live="polite" hidden>
+      <div class="to" id="greeting">Для тебя ♡</div>
+      <p id="message"></p>
+      <div class="from">С теплом и нежностью ♡</div>
+      <div class="actions">
+        <button id="another" type="button">Ещё одно послание ✨</button>
+        <button class="secondary" id="share" type="button">Поделиться 💌</button>
+      </div>
+    </article>
+  </section>
+  <p class="note">Пусть сегодня у тебя будет повод улыбнуться.<br>Ты заслуживаешь самых добрых слов.</p>
+  <div class="footer">СОЗДАНО С ЛЮБОВЬЮ · ♡ · ДЛЯ ТЕБЯ</div>
+</main>
+<script>
+(function(){
+function init(){
+const messages=[
+"Ты — настоящее маленькое чудо. Пусть каждый день приносит тебе радость, уют и людей, рядом с которыми можно быть собой.",
+"Пусть у тебя всегда хватает смелости мечтать по-крупному, а рядом будут те, кто поддержит, обнимет и искренне порадуется твоим победам.",
+"Ты прекрасна не только своей улыбкой, но и тем светом, который даришь окружающим. Не забывай, насколько ты особенная.",
+"Желаю тебе тысячи счастливых мгновений, тёплых объятий, приятных сюрпризов и исполнения даже самых сокровенных желаний.",
+"Если бы доброту можно было увидеть, она выглядела бы как ты. Оставайся такой же удивительной, искренней и неповторимой.",
+"Пусть в твоей жизни будет больше поводов смеяться до слёз, танцевать без причины и чувствовать себя самой счастливой.",
+"Ты достойна любви без условий, заботы без напоминаний и счастья, которое не нужно заслуживать. Просто будь собой — этого уже достаточно.",
+"Пусть все тревоги становятся меньше, мечты — ближе, а каждый новый день начинается с мысли: «У меня всё получится!»",
+"Обнимаю тебя мысленно крепко-крепко. Пусть это послание напомнит: ты очень дорога и о тебе хочется говорить только хорошее.",
+"Желаю, чтобы глаза сияли от счастья, сердце было спокойно, а рядом всегда находились самые добрые и надёжные люди.",
+"Ты — повод для улыбки и целая вселенная хорошего. Береги свою нежность, свой характер и свою чудесную индивидуальность.",
+"Пускай жизнь балует тебя приятными совпадениями, красивыми моментами и любовью, которой хватит на каждый день."
+];
+const input=document.getElementById('name'), result=document.getElementById('result'), greeting=document.getElementById('greeting'), message=document.getElementById('message');let last=-1;
+function pick(){let n=Math.floor(Math.random()*messages.length);if(n===last)n=(n+1)%messages.length;last=n;return messages[n]}
+function burst(){for(let i=0;i<9;i++){const e=document.createElement('span');e.className='floating';e.textContent=['♡','♥','✦','💕'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=14+Math.random()*20+'px';e.style.animationDuration=4+Math.random()*4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}}
+function openCard(){const name=input.value.trim();if(!name){input.focus();input.placeholder='Сначала напиши имя ♡';return}greeting.textContent='Для тебя, '+name+' ♡';message.textContent=pick();result.hidden=false;result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});burst()}
+document.getElementById('open').addEventListener('click',openCard);input.addEventListener('keydown',e=>{if(e.key==='Enter')openCard()});
+document.getElementById('another').addEventListener('click',()=>{message.textContent=pick();burst()});
+document.getElementById('share').addEventListener('click',async()=>{const t=greeting.textContent+'\n\n'+message.textContent+'\n\nС теплом и нежностью ♡';if(navigator.share){try{await navigator.share({title:'Валентинка ♡',text:t})}catch(e){}}else if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(t);document.getElementById('share').textContent='Скопировано ✓'}catch(e){prompt('Скопируй поздравление:',t)}}else prompt('Скопируй поздравление:',t)});
+setInterval(()=>{if(Math.random()<=.35)return;const e=document.createElement('span');e.className='floating';e.textContent='♡';e.style.left=Math.random()*100+'vw';e.style.fontSize=12+Math.random()*12+'px';e.style.animationDuration=8+Math.random()*5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),14000)},1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
